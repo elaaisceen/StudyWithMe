@@ -1,6 +1,5 @@
 # 📚 StudyWithMe – Kişiselleştirilmiş Ders Çalışma Asistanı
- 
-> BTS301 Görsel Programlama I – Dönem Projesi  
+  
 > Python 3.11+ · Tkinter · OpenCV · NumPy · Pillow · (Opsiyonel: YOLOv8)
  
 ---

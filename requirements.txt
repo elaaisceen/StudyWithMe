@@ -1,0 +1,15 @@
+# StudyWithMe – Masaüstü Bağımlılıkları
+# Kurulum: pip install -r requirements.txt
+
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0        # kamera görüntüsünü tkinter canvas'a çizmek için
+
+# Opsiyonel – mobil build için
+# kivy>=2.3.0
+# buildozer>=1.5.0
+
+# Not: tkinter, wave, struct, math, os, random, time
+# Python standart kütüphanesiyle birlikte gelir, ayrıca kurulmaz.
+# winsound yalnızca Windows'ta mevcuttur; diğer platformlarda ses thread
+# güvenli biçimde atlanır.

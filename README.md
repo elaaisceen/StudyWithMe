@@ -1,5 +1,6 @@
 # 📚 StudyWithMe – Kişiselleştirilmiş Ders Çalışma Asistanı
 
+> Kişisel proje  
 > Python 3.11+ · Tkinter · OpenCV · NumPy · Pillow · (Opsiyonel: YOLOv8)
 
 ---
@@ -45,6 +46,7 @@ StudyWithMe/
 ├── yollar.py            # .py ve .exe modunda doğru klasör yollarını verir
 ├── installer.iss        # Inno Setup kurulum sihirbazı (Setup.exe)
 ├── baslat.bat           # Kaynak koddan terminalsiz başlatma
+├── build_local.bat      # Tek tıkla yerel exe + Setup.exe üretimi
 ├── requirements.txt
 ├── README.md
 ├── .github/
@@ -63,7 +65,7 @@ StudyWithMe/
 
 ### 1. Repoyu klonla
 ```bash
-git clone https://github.com/elaaisceen/StudyWithMe.git
+git clone https://github.com/KULLANICI_ADI/StudyWithMe.git
 cd StudyWithMe
 ```
 
@@ -80,7 +82,7 @@ pip install ultralytics
 
 ### 4. Uygulamayı başlat
 ```bash
-python main.py  / py main.py
+python main.py
 ```
 
 > İlk çalıştırmada `assets/` ve `veriler/` klasörleri otomatik oluşturulur.
@@ -98,24 +100,43 @@ Kurulum istemiyorsan `StudyWithMe-Portable.zip` içindeki exe'yi doğrudan çal�
 
 > ⚠ Windows "Bilinmeyen yayıncı" uyarısı verebilir (uygulama imzasız).
 > **Ek bilgi → Yine de çalıştır** ile devam edebilirsin.
-> Ayarlar, notlar ve geçmiş `%APPDATA%\\StudyWithMe` klasörüne kaydedilir; kaldırınca silinmez.
+> Ayarlar, notlar ve geçmiş `%APPDATA%\StudyWithMe` klasörüne kaydedilir; kaldırınca silinmez.
 
 ### Kaynak koddan çalıştıranlar
 `baslat.bat` dosyasına çift tıkla (terminal açmaz). Masaüstü kısayolu için dosyaya sağ tık → **Gönder → Masaüstü (kısayol oluştur)**.
 
-### Kendi bilgisayarında exe üret
-```bash
+---
+
+## 🛠 Geliştirici: Kurulum dosyasını kendi bilgisayarında üret
+
+> Bu bölüm uygulamayı **kullanacaklar için değil**, kodu geliştirenler içindir.
+> Kullanıcılar yukarıdaki **"İndir ve Kur"** adımlarını izler.
+
+1. Proje klasörüne gir: `cd StudyWithMe`
+2. **`build_local.bat`** dosyasına çift tıkla. Sırayla şunları yapar:
+   - `.venv` sanal ortamı kurar (Anaconda'nın şişkin paketlerini kullanmaz)
+   - PyInstaller ile `dist\StudyWithMe.exe` üretir
+   - [Inno Setup 6](https://jrsoftware.org/isdl.php) kuruluysa `installer_out\StudyWithMe-Setup.exe` kurulum sihirbazını da üretir
+3. Denemek için PowerShell'de: `.\dist\StudyWithMe.exe` (başındaki `.\` şart)
+
+Elle yapmak istersen:
+```powershell
+cd StudyWithMe
 pip install opencv-python numpy Pillow pyinstaller
-pyinstaller --onefile --windowed --name StudyWithMe --add-data "assets;assets" --collect-data cv2 --exclude-module ultralytics --exclude-module torch main.py
-# → dist/StudyWithMe.exe
+pyinstaller --onefile --windowed --name StudyWithMe --icon assets/icon.ico --add-data "assets;assets" --collect-data cv2 --exclude-module ultralytics --exclude-module torch main.py
 ```
 
-### Otomatik build (GitHub Actions)
-```bash
-git tag v1.0
-git push origin v1.0
-# → Actions exe'yi üretir ve Releases'e yükler
+## 🚀 Geliştirici: Yeni sürüm yayınlama (GitHub Actions)
+
+```powershell
+git add .
+git commit -m "Yeni sürüm"
+git push
+git tag v1.0.1
+git push origin v1.0.1
 ```
+- Her yayında tag numarasını artır; **aynı tag ikinci kez gönderilince Actions çalışmaz**.
+- Repodaki **Actions** sekmesinden build'i izle (5-8 dk). Bitince **Releases**'te `StudyWithMe-Setup.exe` ve `StudyWithMe-Portable.zip` görünür.
 
 ---
 

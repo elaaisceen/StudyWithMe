@@ -7,3 +7,4 @@ veriler/
 assets/*.wav
 yolov8n.pt
 installer_out/
+.venv/

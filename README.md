@@ -1,11 +1,12 @@
 # 📚 StudyWithMe – Kişiselleştirilmiş Ders Çalışma Asistanı
-  
+
+> Kişisel proje  
 > Python 3.11+ · Tkinter · OpenCV · NumPy · Pillow · (Opsiyonel: YOLOv8)
- 
+
 ---
- 
+
 ## ✨ Özellikler
- 
+
 | Özellik | Açıklama |
 |---|---|
 | ⏱ Pomodoro (İleri Sayar) | 00:00'dan başlar, hedef süreye ulaşınca turu tamamlar |
@@ -18,23 +19,23 @@
 | 📝 Hızlı Notlar | Kalıcı kayıt (notlar.txt) |
 | ⚙ Ayarlar Popup | Tema · Ses · Pomodoro ön ayarı aynı pencerede |
 | 📊 Oturum Geçmişi | Her oturum calisma_gecmisi.txt'e kaydedilir |
- 
+
 ---
- 
+
 ## ⚠ Uyarı Sistemi – Nasıl Çalışır?
- 
+
 | Durum | Tespit | Mesaj Türü |
 |---|---|---|
 | Telefon görüntüde | YOLOv8 / kontur | "📵 Telefonu bırak!" |
 | Yüz kapandı + nesne var | Yüz kayboldu + kontur | "📵 Telefona mı baktın?" |
 | Yüz uzun süre görünmüyor | Yüz kayboldu (20 kare) | "😴 Uyudun mu? Hadi devam et!" |
- 
+
 **Isınma süresi:** Kamera açılınca ilk 4 saniye (~40 kare) hiç alarm verilmez.
- 
+
 ---
- 
+
 ## 🗂 Klasör Yapısı
- 
+
 ```
 StudyWithMe/
 ├── main.py              # Ana pencere, animasyonlu kartlar, kırmızı overlay
@@ -43,6 +44,8 @@ StudyWithMe/
 ├── ses_yonetimi.py      # .wav üretici (wave+struct), thread'li çalma
 ├── veri_kayit.py        # .txt dosya I/O (seek, tell, writelines, readlines)
 ├── yollar.py            # .py ve .exe modunda doğru klasör yollarını verir
+├── installer.iss        # Inno Setup kurulum sihirbazı (Setup.exe)
+├── baslat.bat           # Kaynak koddan terminalsiz başlatma
 ├── requirements.txt
 ├── README.md
 ├── .github/
@@ -54,65 +57,71 @@ StudyWithMe/
 ├── assets/              # Otomatik oluşturulan .wav ve test görselleri
 └── veriler/             # notlar.txt · calisma_gecmisi.txt · ayarlar.txt
 ```
- 
+
 ---
- 
+
 ## 🚀 Kurulum & Çalıştırma
- 
+
 ### 1. Repoyu klonla
 ```bash
-git clone https://github.com/elaaisceen/StudyWithMe.git
+git clone https://github.com/KULLANICI_ADI/StudyWithMe.git
 cd StudyWithMe
 ```
- 
+
 ### 2. Gereksinimleri kur
 ```bash
 pip install -r requirements.txt
 ```
- 
+
 ### 3. (Opsiyonel) Daha iyi telefon tespiti için YOLOv8 kur
 ```bash
 pip install ultralytics
 # İlk çalıştırmada ~6 MB yolov8n.pt modeli otomatik indirilir
 ```
- 
+
 ### 4. Uygulamayı başlat
 ```bash
 python main.py
 ```
- 
+
 > İlk çalıştırmada `assets/` ve `veriler/` klasörleri otomatik oluşturulur.
- 
+
 ---
- 
-## 📦 İndir ve Çalıştır (Python kurulumu gerekmez)
- 
+
+## 📦 İndir ve Kur (Python / terminal gerekmez)
+
 1. Sağdaki **Releases** bölümünden en son sürümü aç
-2. `StudyWithMe-Windows.zip` dosyasını indir ve klasöre çıkar
-3. `StudyWithMe.exe` dosyasına çift tıkla
- 
+2. **`StudyWithMe-Setup.exe`** dosyasını indir ve çalıştır
+3. Sihirbazda **"Masaüstüne kısayol oluştur"** kutusu işaretli gelir → **Kur**
+4. Bitince masaüstündeki **StudyWithMe** simgesine çift tıkla
+
+Kurulum istemiyorsan `StudyWithMe-Portable.zip` içindeki exe'yi doğrudan çalıştırabilirsin.
+
 > ⚠ Windows "Bilinmeyen yayıncı" uyarısı verebilir (uygulama imzasız).
 > **Ek bilgi → Yine de çalıştır** ile devam edebilirsin.
-> Ayarlar, notlar ve geçmiş `%APPDATA%\\StudyWithMe` klasörüne kaydedilir.
- 
+> Ayarlar, notlar ve geçmiş `%APPDATA%\\StudyWithMe` klasörüne kaydedilir; kaldırınca silinmez.
+
+### Kaynak koddan çalıştıranlar
+`baslat.bat` dosyasına çift tıkla (terminal açmaz). Masaüstü kısayolu için dosyaya sağ tık → **Gönder → Masaüstü (kısayol oluştur)**.
+
 ### Kendi bilgisayarında exe üret
 ```bash
 pip install opencv-python numpy Pillow pyinstaller
 pyinstaller --onefile --windowed --name StudyWithMe --add-data "assets;assets" --collect-data cv2 --exclude-module ultralytics --exclude-module torch main.py
 # → dist/StudyWithMe.exe
 ```
- 
+
 ### Otomatik build (GitHub Actions)
 ```bash
 git tag v1.0
 git push origin v1.0
 # → Actions exe'yi üretir ve Releases'e yükler
 ```
- 
+
 ---
- 
-## 📐 Müfredat Kapsama Tablosu (BTS301)
- 
+
+## 📐 Kullanılan Python Konuları
+
 | Konu | Nerede | ✓ |
 |---|---|---|
 | `list` append/remove/pop/sort/dilim | `GorevYonetici`, `OturumIstatistik` | ✅ |
@@ -146,25 +155,24 @@ git push origin v1.0
 | ROI dilimleme (`img[y:y+h, x:x+w]`) | `KareAnalizci.isle()` | ✅ |
 | `cv2.rectangle`, `cv2.putText` | `KareAnalizci.isle()` | ✅ |
 | ASCII önizleme matrisi | `KareAnalizci._ascii_donustur()` | ✅ |
- 
+
 **Toplam: 33/33 konu kapsanıyor ✅**
- 
+
 ---
- 
+
 ## 🎥 Kamera Kullanımı
- 
+
 - **"📷 Kamerayı Aç"** → webcam başlar, 4 sn ısınma
 - **Telefon görünürse** → 3 kare üst üste → kırmızı ekran + ses
 - **Yüz kapanırsa** → 2 sn sonra → kırmızı ekran ("Uyudun mu?")
 - Kırmızı ekranda **Kapat butonu** veya 5 sn bekle
- 
+
 ---
- 
+
 ## 🔄 Canlı Kamera ↔ Test Dosyası
- 
+
 `goruntu_analiz.py` → `KameraYonetici.baslat()`:
 ```python
 self.cap = cv2.VideoCapture(0)      # Gerçek webcam
 # self.cap = cv2.VideoCapture("assets/test_video.avi")  # Test
 ```
- 

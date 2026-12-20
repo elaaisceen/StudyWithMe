@@ -1,0 +1,4 @@
+palet=Sistem
+ses=Özel Ses...
+on_ayar=Klasik (25/5/15)
+video=C:/Users/elanu/Desktop/VisualPrograming/thema1.mp4

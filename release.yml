@@ -1,4 +1,4 @@
-name: StudyWithMe – Windows EXE Build
+name: StudyWithMe – Windows Build
 
 on:
   push:
@@ -19,30 +19,43 @@ jobs:
           python-version: "3.11"
 
       - name: Bağımlılıkları kur
-        run: |
-          pip install opencv-python numpy Pillow pyinstaller
+        run: pip install opencv-python numpy Pillow pyinstaller
 
       - name: EXE üret
         run: >
           pyinstaller --onefile --windowed --name StudyWithMe
+          --icon assets/icon.ico
           --add-data "assets;assets"
           --collect-data cv2
           --exclude-module ultralytics --exclude-module torch
           main.py
 
-      - name: Zip'le
-        shell: pwsh
-        run: Compress-Archive -Path dist/StudyWithMe.exe, README.md -DestinationPath StudyWithMe-Windows.zip
+      - name: Inno Setup kur
+        run: choco install innosetup -y --no-progress
 
-      - name: Çıktıyı Actions'a yükle
+      - name: Kurulum sihirbazını (Setup.exe) üret
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0-dev" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" installer.iss
+
+      - name: Taşınabilir zip (kurulum istemeyenler için)
+        shell: pwsh
+        run: Compress-Archive -Path dist/StudyWithMe.exe, README.md -DestinationPath StudyWithMe-Portable.zip
+
+      - name: Çıktıları Actions'a yükle
         uses: actions/upload-artifact@v4
         with:
           name: StudyWithMe-Windows
-          path: StudyWithMe-Windows.zip
+          path: |
+            installer_out/StudyWithMe-Setup.exe
+            StudyWithMe-Portable.zip
 
       - name: GitHub Release oluştur
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: StudyWithMe-Windows.zip
+          files: |
+            installer_out/StudyWithMe-Setup.exe
+            StudyWithMe-Portable.zip
           generate_release_notes: true

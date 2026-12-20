@@ -1,6 +1,6 @@
 # =============================================================================
 # main.py – StudyWithMe  v3
-# BTS301 Görsel Programlama I – Dönem Projesi
+# Kişisel proje
 #
 # DÜZEN:
 #   Üst bar  : "StudyWithMe – Kişiselleştirilmiş Çalışma Asistanı" | Saat
@@ -1201,6 +1201,10 @@ class StudyWithMeApp:
 # =============================================================================
 def main():
     root = tk.Tk()
+    try:
+        root.iconbitmap(kaynak_yolu("assets", "icon.ico"))
+    except Exception:
+        pass   # ikon yoksa varsayılanla devam
     try:
         from ctypes import windll
         windll.shcore.SetProcessDpiAwareness(1)

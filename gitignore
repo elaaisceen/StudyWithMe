@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+veriler/
+assets/*.wav
+yolov8n.pt
+installer_out/

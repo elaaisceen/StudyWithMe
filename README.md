@@ -61,7 +61,7 @@ StudyWithMe/
  
 ### 1. Repoyu klonla
 ```bash
-git clone https://github.com/KULLANICI_ADI/StudyWithMe.git
+git clone https://github.com/elaaisceen/StudyWithMe.git
 cd StudyWithMe
 ```
  
